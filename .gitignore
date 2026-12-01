@@ -1,0 +1,37 @@
+# Lean 4 build cache
+lean/.lake/
+
+# Python caches
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+
+# LaTeX build intermediates
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Internal notes and scratch previews
+prl_feasibility_assessment.md
+prl_xy/figv2/preview_fig1a_ab.py
+prl_xy/figv2/preview_fig1a_AB_compare.png
+prl_xy/figures/qa/
+figures/xy_flux/qa/
+
+# Unrelated legacy hard-disk packing modules kept locally only
+lean/DiskPacking.lean
+lean/LatticeContacts.lean
+lean/CellFluctuations.lean
+lean/README.md
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

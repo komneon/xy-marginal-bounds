@@ -1,0 +1,71 @@
+name = "xy_marginal"
+version = "0.1.0"
+defaultTargets = ["XYResponse", "XYTwist", "XYContour", "XYMagnetization", "XYIteration", "XYConnectivity", "XYMarked", "XYReplica", "XYPathSum", "XYAnchor", "XYCurrent", "XYFourier", "XYFlux", "XYWard", "XYMarginal", "XYMarginalLattice", "XYMarginalOuter", "XYMarginalTheorem"]
+
+[[lean_lib]]
+name = "XYResponse"
+
+[[lean_lib]]
+name = "XYTwist"
+
+[[lean_lib]]
+name = "XYContour"
+
+[[lean_lib]]
+name = "XYMagnetization"
+
+[[lean_lib]]
+name = "XYIteration"
+
+[[lean_lib]]
+name = "XYOverlap"
+
+[[lean_lib]]
+name = "XYConnectivity"
+
+[[lean_lib]]
+name = "XYMarked"
+
+[[lean_lib]]
+name = "XYReplica"
+
+[[lean_lib]]
+name = "XYPathSum"
+
+[[lean_lib]]
+name = "XYAnchor"
+
+[[lean_lib]]
+name = "XYCurrent"
+
+[[lean_lib]]
+name = "XYFourier"
+
+[[lean_lib]]
+name = "XYFlux"
+
+[[lean_lib]]
+name = "XYWard"
+
+[[lean_lib]]
+name = "XYMarginal"
+
+[[lean_lib]]
+name = "XYMarginalLattice"
+
+[[lean_lib]]
+name = "XYMarginalOuter"
+
+[[lean_lib]]
+name = "XYMarginalShells"
+
+[[lean_lib]]
+name = "XYMarginalEnergies"
+
+[[lean_lib]]
+name = "XYMarginalTheorem"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "809c3fb3b5c8f5d7dace56e200b426187516535a"
