@@ -18,6 +18,7 @@ lean/.lake/
 *.toc
 
 # Internal notes and scratch previews
+HANDOFF.md
 prl_feasibility_assessment.md
 prl_xy/figv2/preview_fig1a_ab.py
 prl_xy/figv2/preview_fig1a_AB_compare.png
