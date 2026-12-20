@@ -1,6 +1,6 @@
 name = "xy_marginal"
 version = "0.1.0"
-defaultTargets = ["XYResponse", "XYTwist", "XYContour", "XYMagnetization", "XYIteration", "XYConnectivity", "XYMarked", "XYReplica", "XYPathSum", "XYAnchor", "XYCurrent", "XYFourier", "XYFlux", "XYWard", "XYMarginal", "XYMarginalLattice", "XYMarginalOuter", "XYMarginalTheorem"]
+defaultTargets = ["XYResponse", "XYTwist", "XYContour", "XYMagnetization", "XYIteration", "XYConnectivity", "XYMarked", "XYReplica", "XYPathSum", "XYAnchor", "XYCurrent", "XYFourier", "XYFlux", "XYWard", "XYMarginal", "XYMarginalLattice", "XYMarginalOuter", "XYMarginalTheorem", "XYDetunedTheorem"]
 
 [[lean_lib]]
 name = "XYResponse"
@@ -64,6 +64,21 @@ name = "XYMarginalEnergies"
 
 [[lean_lib]]
 name = "XYMarginalTheorem"
+
+[[lean_lib]]
+name = "XYDetunedTail"
+
+[[lean_lib]]
+name = "XYCappedFields"
+
+[[lean_lib]]
+name = "XYCappedMag"
+
+[[lean_lib]]
+name = "XYDetunedEnergies"
+
+[[lean_lib]]
+name = "XYDetunedTheorem"
 
 [[require]]
 name = "mathlib"
