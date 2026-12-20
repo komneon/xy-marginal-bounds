@@ -49,14 +49,15 @@ python prl_xy/figv2/make_figv2.py
 - Figure 2 reads the [$L=64$ chain means](prl_xy/figv2/data/L64_replicas.csv) and [$L=128$ half-chain means](prl_xy/figures/marginal_replicas.csv). The two blocks of each longer chain are averaged first. Each pointwise 95% Student interval uses 12 independent chains. The denominator of `ratio` is the Gaussian correlation at the same size and couplings. The column `C_harmonic_nn` gives the Gaussian control with the tail removed.
 - Figure 3 plots normalized field profiles, partial sums of shell weights and the trial radius. No exponents are fitted to the Monte Carlo data.
 
-[xy_compact_pilot.py](xy_compact_pilot.py) implements the Wolff sampler with long-range Poisson thinning. The following optional checks also require Numba.
+[xy_compact_pilot.py](xy_compact_pilot.py) implements the Wolff sampler with long-range Poisson thinning. The sampler check requires Numba. The warmup diagnostic reads the original and [later measurement windows](prl_xy/figv2/data/L64_K2_warmup.csv) at $L=64$, $K=2$. It compares aligned and random initial states and computes the change paired by seed. Figure 2 uses only the original window.
 
 ```sh
 python prl_xy/check_marginal.py
 python prl_xy/marginal_observables.py --check-sampler
+python prl_xy/figv2/check_warmup.py
 ```
 
-To repeat the simulations, run `python prl_xy/figv2/gen_extra_data.py` for the snapshots and smaller square, and `python prl_xy/marginal_observables.py` for the larger square. These commands replace the archived inputs in the working tree, so use a separate checkout for a fresh run.
+To regenerate the later window after 32,000 cluster updates, run `python prl_xy/figv2/check_warmup.py --regenerate`. For the original simulations run `python prl_xy/figv2/gen_extra_data.py` for the snapshots and smaller square, and `python prl_xy/marginal_observables.py` for the larger square. These commands replace the archived inputs in the working tree, so use a separate checkout for a fresh run.
 
 ## Build the Letter and Supplemental Material
 
