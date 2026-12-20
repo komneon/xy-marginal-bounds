@@ -2,6 +2,7 @@
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Supplemental Material for Algebraic Correlation Bounds in the Two-Dimensional 1/r4 XY Model},
   pdfauthor={Lei Wu, Haonan Sui, Qi Zhu, Pei Wang}}
+\renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\theequation}{S\arabic{equation}}
 \newcommand{\avg}[1]{\langle #1\rangle}
 \newcommand{\norm}[1]{\lVert #1\rVert}
@@ -9,6 +10,8 @@
 \title{Supplemental Material for\texorpdfstring{\\}{ }Algebraic Correlation Bounds in the Two-Dimensional \texorpdfstring{$1/r^4$}{1/r4} XY Model}
 \input{prl_authors}
 \maketitle
+
+We first prove Theorem~1 for all ferromagnetic couplings under a common pointwise bound. We then derive the lower bounds, the harmonic comparison, and the estimate on approaching \(\sigma=2\) from below. The last sections give the extension to vector spins, the numerical protocol, and the scope of the Lean verification.
 
 \section{The compact Gibbs integral}
 Let \(E\) be the unordered pairs of distinct sites of a periodic square. Write \(\Delta_e a=a_i-a_j\) in either orientation and \(c_a(e)=\cosh(\Delta_e a)-1\). All sums over \(e\) count a bond once. Equivalently, a sum over all origins and nonzero displacements carries a factor \(1/2\). Use normalized angular measure \(d\mu=\prod_x d\theta_x/(2\pi)\). For ferromagnetic reduced couplings define
@@ -18,17 +21,17 @@ Let \(E\) be the unordered pairs of distinct sites of a periodic square. Write \
              \exp\!\left[\sum_e J_e\cos(\Delta_e\theta)\right]d\mu .
  \label{eq:gibbs}
 \end{equation}
-Spin reflection makes \(C_J(i,j)\) real, and \(|C_J(i,j)|\le1\). A shift \(\theta_x\mapsto\theta_x+i a_x\) in the numerator is exact. In each variable the integrand is entire and the two vertical edges of the contour rectangle cancel by periodicity~\cite{McBryanSpencer}. Taking the modulus and using \(\operatorname{Re}\cos(\Delta_e\theta+i\Delta_e a)=\cos(\Delta_e\theta)\cosh(\Delta_e a)\) bounds the right side by \(e^{-a_i+a_j}Z(J(1+c_a))/Z(J)\). Interpolating the finite partition function gives
+Spin reflection makes \(C_J(i,j)\) real, and \(|C_J(i,j)|\le1\). A shift \(\theta_x\mapsto\theta_x+i a_x\) in the numerator is exact. In each variable the integrand is entire and the two vertical edges of the contour rectangle cancel by periodicity~\cite{McBryanSpencer}. Taking the modulus and using \(\operatorname{Re}\cos(\Delta_e\theta+i\Delta_e a)=\cos(\Delta_e\theta)\cosh(\Delta_e a)\) bounds the modulus of the correlation by \(e^{-a_i+a_j}Z(J(1+c_a))/Z(J)\). Interpolating the finite partition function gives
 \begin{align}
  \frac{d}{dt}\ln Z(J(1+t c_a))&=\sum_e J_e c_a(e)\,C_{J(1+t c_a)}(e),\nonumber\\
  |C_J(i,j)|&\le
  \exp\!\left[-a_i+a_j+\int_0^1\sum_e J_e c_a(e)\,C_{J(1+t c_a)}(e)\,dt\right].
  \label{eq:interpolate}
 \end{align}
-In particular the integral in the exponent is at most \(\sum_e J_e c_a(e)\). Below we use this last bound only for the innermost rotation.
+In particular the integral in the exponent is at most \(\sum_e J_e c_a(e)\). Only at the innermost step do we use this bound on the entire integral. The interpolated couplings are real and nonnegative, although they can exceed the original power-law envelope. All estimates of the enlarged couplings below proceed by expanding the factors \(1+t c_a\).
 
 \section{Field estimates on the periodic square}
-The geometric estimates use the minimum-image Euclidean distance \(d\) and lattice spacing one. Put \(H(s)=1+\ln\max(1,s)\) and, for \(R\ge1\), define two radial peaks,
+The geometric estimates use the minimum-image Euclidean distance \(d(i,j)=h_{ij}\) and lattice spacing one. Put \(H(s)=1+\ln\max(1,s)\) and, for \(R\ge1\), define the radial peaks
 \begin{equation}
  \ell_R(\rho)=[\ln R-\ln\max(1,\rho)]_+,\qquad
  f_R(\rho)=[\ln H(R)-\ln H(\rho)]_+ .
@@ -51,30 +54,33 @@ Here are details of the lattice count. Set \(c(u)=\cosh u-1\). Convexity gives \
  |\Delta f_R|\le \ln\!\left[1+\frac{\ln(1+t/a)}{H(a)}\right].
  \label{eq:increment}
 \end{equation}
-For \(a\le\sqrt t\), the at most \(C t\) origins contribute \(O(tH(3t)^{2p})\) to the sum of \(c(2\Delta f_R)^p\), which is at most \(C_p t^2/H(t)^{2p}\). For \(\sqrt t<a\le2t\), one has \(H(a)\ge H(t)/2\). Summing from \(a\sim t\) inward gives \(C_p t^2H(t)^{-2p}\sum_{j\ge0}4^{-j}(1+j)^{2p}\), by \eqref{eq:increment} and \(c(2\ln(1+x))\le2x^2\) for \(x\ge0\). For \(a>2t\) only \(h=t\le R\) contributes and the increment is \(O(h/[aH(a)])\). For \(p=2,3\) the outer rings are geometrically summable. For \(p=1\) they give at most \(C h^2\sum_{j\ge0}[H(h)+j\ln 2]^{-2}\le C' h^2/H(h)\). This proves the two bounds for \(F\).
+For \(a\le\sqrt t\), the at most \(C t\) origins contribute \(O(tH(3t)^{2p})\) to the sum of \(c(2\Delta f_R)^p\), which is at most \(C_p t^2/H(t)^{2p}\) because any fixed power of \(H(3t)\) is \(O(t)\). For \(\sqrt t<a\le2t\), one has \(H(a)\ge H(t)/2\). Summing from \(a\sim t\) inward gives \(C_p t^2H(t)^{-2p}\sum_{j\ge0}4^{-j}(1+j)^{2p}\), by \eqref{eq:increment} and \(c(2\ln(1+x))\le2x^2\) for \(x\ge0\). For \(a>2t\) only \(h=t\le R\) contributes and the increment is \(O(h/[aH(a)])\). For \(p=2,3\) the outer rings are geometrically summable. For \(p=1\) they give at most \(C h^2\sum_{j\ge0}[H(h)+j\ln 2]^{-2}\le C' h^2/H(h)\). This proves the two bounds for \(F\).
 
 For the logarithmic peak take \(b_*=1/6\). In \(a\le2t\), \(c(2b_*\Delta\ell_R)^p\) is bounded by \(C(1+t/a)^{2pb_*}\). The ring sum is \(O(t^2)\) since \(2pb_*\le1\) for \(p\le3\). For \(a>2t\) the increment is \(O(h/a)\). Summing its \(2p\)th power gives \(O(h^2)\) for \(p=2,3\) and \(O(h^2[1+\ln(R/h)])\) for \(p=1\). Rescaling \(b_*\) to \(b\) by the power-series inequality proves Eqs.~\eqref{eq:lp} and \eqref{eq:l1}.
 
 \section{Uniform iteration and the magnetization bound}
 Assume \(0\le J_e\le\Gamma h_e^{-4}\) on distinct sites (for the physical model in Theorem~1, \(\Gamma=\max(K,g)\)). On a displacement shell \(2^j\le h<2^{j+1}\) there are \(O(4^j)\) displacement vectors. A product of \(p=2\) or \(3\) costs containing at least one \(f_R\) field is bounded after summing over origins by \(C h^2/H(h)^2\), using H\"older's inequality and \eqref{eq:lp}. Indeed \(t^{2/p}/H(t)^2\le C_p h^{2/p}/H(h)^2\) for \(1\le t\le h\), since the ratio is bounded by \(e^{-2v/p}(1+v)^2\) with \(v=\ln(h/t)\). The other factors need only their \(O(h^{2/p})\) bounds. Any outer amplitude contributes a factor \(b^2\), and any inner amplitude \(\varepsilon\) contributes \(\varepsilon^2\). After multiplication by \(J_e\), each mixed sum is bounded by \(C\Gamma\sum_{j\ge0}(1+j)^{-2}\). No separation of the centers enters this calculation.
 
-First fix an outer logarithmic field \(a\), a unit middle field \(w\) of \(f_R\) type, and \(t,u\in[0,1]\). Consider \(J^{(2)}=J(1+t c_a)(1+u c_w)\). To bound its correlation on a bond of length \(r>1\), take an inner field \(v=\varepsilon F\) centered on that bond with radius \(r\). In \(\sum_e J_e^{(2)}c_v(e)\) the products with \(c_a\) or \(c_w\) are bounded by the previous paragraph. For the single \(c_v\), Eq.~\eqref{eq:l1} bounds the shell sum up to \(r\) by \(C\Gamma\varepsilon^2\sum_{j\le\log_2 r}(1+j)^{-1}\). Beyond \(r\), its first moment is \(O(\varepsilon^2 r^2/H(r)^2)\), and \(\sum_{h>r}h^{-4}=O(r^{-2})\), with the sum over displacement vectors. Thus for finite constants \(U,B_0\) depending on \(\Gamma\),
+Each of the three rotations has its own source pair. To make the order of the estimates explicit, fix the outer and middle fields first, bound the twice-modified correlation on an arbitrary bond, and then work back through the two interpolations.
+
+\emph{Inner rotation.}---Fix an outer logarithmic field \(a\), a unit middle field \(w\) of \(f_R\) type, and \(t,u\in[0,1]\). Consider \(J^{(2)}=J(1+t c_a)(1+u c_w)\). To bound its correlation on a bond of length \(r>1\), take an inner field \(v=\varepsilon F\) centered on that bond with radius \(r\). In \(\sum_e J_e^{(2)}c_v(e)\) the products with \(c_a\) or \(c_w\) are bounded by the previous paragraph. For the single \(c_v\), Eq.~\eqref{eq:l1} bounds the shell sum up to \(r\) by \(C\Gamma\varepsilon^2\sum_{j\le\log_2 r}(1+j)^{-1}\). Beyond \(r\), its first moment is \(O(\varepsilon^2 r^2/H(r)^2)\), and \(\sum_{h>r}h^{-4}=O(r^{-2})\), with the sum over displacement vectors. Thus for finite constants \(U,B_0\) depending on \(\Gamma\),
 \begin{equation}
- \sum_e J_e^{(2)}c_v(e)\le U+B_0\varepsilon^2\ln H(r),\qquad
+ \sum_e J_e^{(2)}c_v(e)\le \varepsilon^2[U+B_0\ln H(r)],\qquad
  |C_{J^{(2)}}(i,j)|\le e^U H(r)^{-p_0},\quad
  p_0=2\varepsilon-B_0\varepsilon^2 .
  \label{eq:seed}
 \end{equation}
-Choosing \(\varepsilon=(1+B_0)^{-1}\) gives \(p_0=\varepsilon+\varepsilon^2>0\). The bound is uniform in the two previously chosen fields, their sources, and the interpolation parameters.
+Here \(U,B_0\ge0\) and \(e^{U\varepsilon^2}\le e^U\). Choosing \(\varepsilon=(1+B_0)^{-1}\) gives \(p_0=\varepsilon+\varepsilon^2>0\). The bound is uniform in the two previously chosen fields, their sources, and the interpolation parameters.
 
-Next evaluate \eqref{eq:interpolate} for \(J^{(1)}=J(1+t c_a)\) with the unit field \(w\) of radius \(T\) centered on the pair being measured. Its integrand contains precisely \(C_{J^{(2)}}\). For \(h\le T\), the single \(c_w\) costs at most \(C h^2/H(h)\) per displacement before including the interaction and correlation. The shell sum after \eqref{eq:seed} is \(O(\sum_{j\ge0}(1+j)^{-1-p_0})\). For \(h>T\) the first moment is \(O(T^2/H(T)^2)\), and the displacement tail is \(O(T^{-2})\). The mixed product \(c_a c_w\) is summable even with the bound \(|C_{J^{(2)}}|\le1\). The source difference is \(2\ln H(T)\), so for radius \(T=r\),
+\emph{Middle rotation.}---Evaluate \eqref{eq:interpolate} for \(J^{(1)}=J(1+t c_a)\) with the unit field \(w\) of radius \(T\) centered on the pair being measured. Its integrand contains precisely \(C_{J^{(2)}}\). For \(h\le T\), the single \(c_w\) costs at most \(C h^2/H(h)\) per displacement before including the interaction and correlation. The shell sum after \eqref{eq:seed} is \(O(\sum_{j\ge0}(1+j)^{-1-p_0})\). For \(h>T\) the first moment is \(O(T^2/H(T)^2)\), and the displacement tail is \(O(T^{-2})\). The mixed product \(c_a c_w\) is summable even with the bound \(|C_{J^{(2)}}|\le1\). The source difference is \(2\ln H(T)\), so for radius \(T=r\),
 \begin{equation}
  |C_{J^{(1)}}(i,j)|\le A_1 H(r)^{-2} .
  \label{eq:middle}
 \end{equation}
-Finally take a logarithmic field \(a\) of radius \(R\). For \(h\le R\), its weighted first moment in \eqref{eq:interpolate} is bounded by \(C b^2(1+\ln R)\sum_{j\ge0}(1+j)^{-2}\), using \eqref{eq:middle} and \eqref{eq:l1}. For \(h>R\), the first moment is \(O(b^2 R^2)\), which cancels the \(O(R^{-2})\) displacement tail. The total cost is bounded by \(D b^2(1+\ln R)\). Choose \(b=\min(1/6,(1+D)^{-1})\). Then \(2b-Db^2\ge b>0\). Setting \(R=r\) gives a uniform bound \(A r^{-b}\). The choices of \(b\) and \(A\) precede the choice of the volume, the couplings within their envelope, and the measured sites.
 
-After decreasing the exponent to \(0<\alpha\le1\) if necessary, sum the correlation bound using
+\emph{Outer rotation.}---Take a logarithmic field \(a\) of radius \(R\). For \(h\le R\), its weighted first moment in \eqref{eq:interpolate} is bounded by \(C b^2(1+\ln R)\sum_{j\ge0}(1+j)^{-2}\), using \eqref{eq:middle} and \eqref{eq:l1}. For \(h>R\), the first moment is \(O(b^2 R^2)\), which cancels the \(O(R^{-2})\) displacement tail. The total cost is bounded by \(D b^2(1+\ln R)\). Choose \(b=\min(1/6,(1+D)^{-1})\). Then \(2b-Db^2\ge b>0\). Setting \(R=r\) gives a uniform bound \(A r^{-b}\). The choices of \(b\) and \(A\) precede the choice of the volume, the couplings within their envelope, and the measured sites.
+
+\emph{Summation.}---With \(\alpha=b\le1\), sum the correlation bound using
 \begin{equation}
  \avg{|m_L|^2}=L^{-4}\sum_{i,j} C_J(i,j),\qquad
  \sup_i\sum_j\max(1,h_{ij})^{-\alpha}
@@ -94,17 +100,19 @@ A positive periodized interaction also obeys the envelope used above. Let \(z\ne
 \end{equation}
 For \(s=4\) the factor is 49. If only the non-nearest-neighbor bonds of the infinite lattice are periodized, a nearest-neighbor bond acquires at most \(48g\) in extra coupling. Images returning to the same site contribute a constant. Theorem~1 applies directly to the remaining bonds.
 
-Equations (28)--(30) of Ref.~\cite{PanFanDeng} normalize the total non-nearest-neighbor coupling incident on a site to \(4J_{\rm LR}\). Under the minimum-image convention this means \(g=b_L J_{\rm LR}\), where \(b_L=4/\sum_{h>1}h^{-4}\). For \(L\ge3\), the four diagonal displacements alone contribute one to the denominator, so \(b_L\) is uniformly bounded. For example, \(b_{128}=1.9741541\), giving \(J_{\rm LR}=0.00506546\) for the \(g=0.01\) used in Fig.~2. A periodized kernel uses its own sum and satisfies the same boundedness condition. Both conventions therefore obey the endpoint theorem. The \(M^2\) observable of Ref.~\cite{PanFanDeng} is exactly \(\avg{|m_L|^2}\) in our notation.
+Two conventions in Ref.~\cite{PanFanDeng} fall under the same bound. With the minimum-image convention, Eqs.~(28)--(30) of that work fix the sum of non-nearest-neighbor couplings incident on a site to \(4J_{\rm LR}\). In our units \(K=J\) and \(g=b_L J_{\rm LR}\), with \(b_L=4/\sum_{z:\,h_{0z}>1} h_{0z}^{-4}\). For \(L\ge3\) the four diagonal displacements contribute one to the denominator, so \(b_L\le4\). For example, \(b_{128}=1.9741541\) and \(g=0.01\) corresponds to \(J_{\rm LR}=0.00506546\).
+
+In the uniform power-law model of Eq.~(35) of Ref.~\cite{PanFanDeng}, \(K_L=g_L=\beta a_L\) with \(a_L=4/\sum_{z\ne0}h_{0z}^{-4}\). The four nearest neighbors give \(a_L\le1\) for \(L\ge3\). Hence the single envelope \(\Gamma=\beta\) works for all sizes at fixed inverse temperature. The observable \(M^2\) in that work is precisely \(\avg{|m_L|^2}\). Equation~\eqref{eq:magsum} excludes a nonzero asymptotic amplitude multiplying \([\ln(L/L_0)]^{-\eta_\ell}\) for fixed \(L_0>0\) and \(\eta_\ell>0\) under either normalization.
 
 \section{Shell curvature and the harmonic comparison}
-Under a directional twist, the dimensionless helicity modulus is
+Replace \(\Delta_e\theta\) by \(\Delta_e\theta+q z_{e,1}\) on each bond and let \(Z(q)\) denote the resulting partition function. Differentiation gives the dimensionless helicity modulus~\cite{FisherBarberJasnow,MinnhagenKim}
 \begin{equation}
  -L^{-2}\left.\frac{d^2}{dq^2}\ln Z(q)\right|_{q=0}
  =L^{-2}\sum_e J_e z_{e,1}^2\avg{\cos(\Delta_e\theta)}
  -L^{-2}\operatorname{Var}\!\left(\sum_e J_e z_{e,1}\sin(\Delta_e\theta)\right).
  \label{eq:helicity}
 \end{equation}
-Use the same displacement orientation as the angle difference on each bond. Ties at a half-period can be assigned either orientation consistently for that bond. Translation invariance of the minimum-image model permits the first term to be measured at one origin and averaged over directions. For \(L>4m\) a shell \(m<\|z\|_\infty\le2m\) has its full infinite-lattice multiplicity. Exchanging the axes gives the harmonic result
+Use the same displacement orientation as the angle difference on each bond. Ties at a half-period can be assigned either orientation consistently for that bond. By translation invariance the first term is \(\tfrac12\sum_{z\ne0} J_{0z}z_1^2 C_L(0,z)\). Its contribution from one shell is \(g\ln 2\,D_L(m)\). The current variance couples distinct bonds and is absent from \(D_L\). For \(L>4m\) a shell \(m<\|z\|_\infty\le2m\) has its full infinite-lattice multiplicity. Exchanging the axes gives the harmonic result
 \begin{equation}
  D_{\rm harm}(m)=\frac{1}{4\ln 2}\sum_{n=m+1}^{2m} A_n,\qquad
  A_n=\sum_{\|z\|_\infty=n}|z|^{-2}
@@ -113,42 +121,115 @@ Use the same displacement orientation as the angle difference on each bond. Ties
 \end{equation}
 Left and right rectangle sums for \(1/(1+x^2)\) on \([0,1]\) give \(|A_n-2\pi/n|\le 2/n^2\). It follows that \(D_{\rm harm}(m)=\pi/2+O(m^{-1})\). In the compact model every term gains the factor \(C_L(0,z)\le A m^{-\alpha}\), hence \(D_L(m)\le A m^{-\alpha}D_{\rm harm}(m)\). Summing dyadic shells bounds the mean curvature in \eqref{eq:helicity}. An incomplete shell at the edge of a finite torus satisfies the same upper estimate by positivity.
 
-For the harmonic reference remove the constant mode and let \(\lambda(k)=\sum_z J_{0z}[1-\cos(k\cdot z)]\). Its spin correlator on this finite torus is
+For the harmonic reference on a torus with a connected interaction graph remove the constant mode of the real Gaussian field and let \(\lambda(k)=\sum_z J_{0z}[1-\cos(k\cdot z)]\). Its spin correlator on this finite torus is
 \begin{equation}
  -\ln C_{{\rm harm},L}(x)=L^{-2}\sum_{k\ne0}\frac{1-\cos(k\cdot x)}{\lambda(k)},
  \qquad k\in(2\pi/L)\mathbb Z^2\pmod{2\pi}.
  \label{eq:gauss}
 \end{equation}
-For \(g>0\) on the infinite lattice, restrict first to \(h\le1/|k|\), where \(1-\cos(k\cdot z)\) is comparable to \((k\cdot z)^2\). Reflections cancel the cross term and axis symmetry gives half the trace. Equation~\eqref{eq:harm} then gives a term of order \(|k|^2\ln(1/|k|)\). The remaining tail is \(O(|k|^2)\). In the continuum Fourier integral the angular average of \(1-\cos(k\cdot x)\) is \(1-J_0(|k||x|)\). It is \(O((|k||x|)^2)\) below one and bounded away from zero above one. Radial integration thus yields \(-\ln C_{\rm harm}(x)\asymp\ln\ln |x|\) as \(|x|\to\infty\).
+Fix \(g>0\) and \(K\ge0\). At fixed lattice displacement \(x\), Eq.~\eqref{eq:gauss} converges as \(L\to\infty\) to the integral with measure \(d^2k/(2\pi)^2\) on \([-\pi,\pi]^2\) and infinite-lattice kernel \(\lambda_\infty\). Indeed, absolute summability gives uniform convergence of the kernels. For all sufficiently large \(L\), the displacements \((1,1),(1,2)\) alone generate \(\mathbb Z^2\) and have positive weights. Their contribution gives a uniform lower bound \(c_g|k|^2\) throughout the Brillouin zone. The numerator is \(O_x(|k|^2)\), so the contribution of a small disk about zero is uniformly small.
+
+Write \(s=|k|\). For \(1<h\le 1/s\) expand \(1-\cos(k\cdot z)\) to second order. The total Taylor error is \(O(gs^4\sum_{h\le 1/s}1)=O(gs^2)\). The nearest-neighbor contribution and the tail \(h>1/s\) are also \(O(s^2)\). Reflections cancel the cross term and axis symmetry gives half the trace. Equation~\eqref{eq:harm} gives \(\sum_{1<h\le R} h^{-2}=2\pi\ln R+O(1)\) over displacement vectors, since replacing a square by its inscribed disk changes the sum by \(O(1)\). Consequently, uniformly in direction,
+\begin{equation}
+ \lambda_\infty(k)=\frac{g s^2}{4}\sum_{1<|z|\le1/s}|z|^{-2}+O(s^2)
+ =\frac{\pi g}{2}s^2\ln(1/s)+O(s^2).
+ \label{eq:kernel}
+\end{equation}
+Replacing \(1/\lambda_\infty(k)\) by the reciprocal of this leading term on a sufficiently small disk \(s<s_0<1\) makes an integrable error \(O(s^{-2}\ln^{-2}(1/s))\). Since the numerator is bounded by two, the resulting error in the exponent is \(O(1)\) uniformly in \(x\). The region outside the disk also contributes \(O(1)\).
+
+Only now do we average over angles. For \(r=|x|\), the angular mean of \(1-\cos(k\cdot x)\) is \(1-J_0(sr)\), where \(J_0\) is the Bessel function. This is \(O((sr)^2)\) below \(sr=1\). For \(t\ge1\), \(|J_0(t)|\le C t^{-1/2}\), as follows by excluding the arcs \(|\sin\theta|\le t^{-1/2}\) in the angular integral of \(e^{it\cos\theta}\) and integrating by parts on the remaining arcs. Thus replacing \(1-J_0(sr)\) by \({\bf1}_{s\ge1/r}\) costs at most a constant, since \(\int_1^\infty t^{-3/2}\,dt<\infty\). With \(\nu=1/(\pi^2 g)\),
+\begin{equation}
+ -\ln C_{\rm harm}(x)
+ =\nu\int_{1/r}^{s_0}\frac{ds}{s\ln(1/s)}+O(1)
+ =\nu\ln\ln r+O(1).
+ \label{eq:gaussgrowth}
+\end{equation}
+In particular \(C_{\rm harm}(x)\ge c(\ln r)^{-\nu}\) at large \(r\). For any periodic subsequential limit \(C(x)\) of the compact model, Theorem~1 and nonnegativity give \(0\le C(x)/C_{\rm harm}(x)\le (A/c)r^{-\alpha}(\ln r)^\nu\to0\). The thermodynamic limit at fixed \(x\) precedes the large-distance limit. The upper bound on the compact correlation alone is uniform in \(L\).
 
 \section{A uniform estimate for \texorpdfstring{\(\sigma<2\)}{sigma below two}}
-Keep the full interaction \(J_{xy}=g h^{-4+\delta}\) for \(h>1\), with \(0<\delta=2-\sigma\le1/8\). Fix \(K\) and \(G>g>0\), take \(M=(G/g)^{1/\delta}\), and set \(s_{ij}=\max(1,\|i-j\|_\infty/16)\). For each probed pair cap the radius of its field at \(q_{ij}=\min(M,s_{ij})\). If \(h\le M\), we have \(g h^{-4+\delta}\le G h^{-4}\) and \(H(q_{ij})\ge H(h)/(1+\ln(16\sqrt2))\). All weighted estimates through the outer rotation therefore apply to those displacements with constants depending only on \(K,G\).
+Fix \(K\ge0\) and \(G>0\). We prove a bound with constants depending only on \(K,G\), valid for all \(0<g<G\) and \(0<\delta=2-\sigma\le1/8\). The nearest-neighbor coupling remains \(K\) and the full tail is \(g h^{-4+\delta}\) for \(h>1\). Set \(M=(G/g)^{1/\delta}\) and \(q_{ij}=\min(M,r_{ij})\), with \(r_{ij}=\max(1,h_{ij})\). For each of the three rotations take radius \(q_{ij}\) for the pair then being probed. There is no constraint relating \(M\) to \(L\).
 
-For \(h>M\) each radius is at most \(M\). Equations~\eqref{eq:lp} and \eqref{eq:l1} bound each single first moment and every mixed product after summing over origins by \(C M^2\), with an additional \(b^2\) for an outer field. The displacement tail is at most \(C g M^{-2+\delta}\), by summing a geometric series with a constant uniform for \(0<\delta\le1/8\). Their product is \(O(gM^\delta)=O(G)\). The innermost correlation bound now has \(H(q_{ij})^{-p_0}\), the middle one \(H(q_{ij})^{-2}\), and the outer one gives
+For \(1<h\le M\), \(g h^{-4+\delta}\le G h^{-4}\). Including nearest neighbors gives the envelope \((K+G)h^{-4}\) on \(1\le h\le M\). For a bond in this range \(H(q_{ij})=H(h_{ij})\). Thus the original weighted shell estimates apply on these displacements once we have bounded the costs of all longer bonds.
+
+For \(h>M\) every trial radius \(R\) is strictly less than \(h\). We have \(t=R\) in Eqs.~\eqref{eq:lp} and \eqref{eq:l1}. Each single cost and each mixed product, summed over origins, is bounded by \(C M^2\), with the additional factors \(b^2\) and \(\varepsilon^2\) whenever the corresponding fields occur. For mixed terms this follows by multiplying the \(p\) bounds \(C_p M^{2/p}\) in H\"older's inequality. Since \(gM^\delta=G\) and \(\delta\le1\),
 \begin{equation}
- |C_{L,\delta,g}(i,j)|\le A(K,G)\,\min(M,s_{ij})^{-\alpha(K,G)} .
+ g h^{-4+\delta}=\frac{G}{M}h^{-3}(M/h)^{1-\delta}
+ \le\frac{G}{M}h^{-3},\qquad
+ \sum_{z:\,|z|>M} g|z|^{-4+\delta}
+ \le\frac{CG}{M^2}.
+ \label{eq:longtail}
+\end{equation}
+The last step uses \(\sum_{|z|>M}|z|^{-3}\le C/M\) by dyadic counting. Thus the long bonds add at most \(O(G\varepsilon^2)\), \(O(G)\), and \(O(Gb^2)\) to the three costs, respectively, even using the trivial correlation bound there.
+
+Now repeat the inner, middle, and outer estimates in that order. The gains use \(q_{ij}\) in place of the full separation. The inner bound gives \(e^U H(q_{ij})^{-p_0}\) and the middle bound gives \(A_1 H(q_{ij})^{-2}\). The outer cost is at most \(D b^2(1+\ln q_{ij})\). Choosing \(b\) as before, with the new \(D=D(K,G)\), gives
+\begin{equation}
+ |C_{L,\delta,g}(i,j)|\le A(K,G)\,\min(M,r_{ij})^{-\alpha(K,G)} .
  \label{eq:cap}
 \end{equation}
-For fixed \(\delta\), at most \(O(M^2)\) sites per origin have \(s_{ij}<M\). Their contribution to the squared magnetization tends to zero as \(L\to\infty\), by \(|C|\le1\). The other pairs contribute at most \(A M^{-\alpha}\). Substitution of the chosen \(M\) proves the bound in the Letter and fixes the order of limits. Taking \(G/g=4\) at \(\sigma=15/8\) gives \(M=4^8=65\,536\). Its interpretation is the largest trial-field radius used for this estimate. The constants do not establish whether the magnetization at these fixed parameters is positive.
+These constants need not coincide with those at the endpoint. For each origin at most \(C M^2\) sites have \(r_{ij}<M\). Using \(|C|\le1\) for these sites gives
+\begin{equation}
+ \avg{|m_L|^2}\le C M^2/L^2 + A M^{-\alpha},\qquad
+ \mathcal M^2(K,g,\delta):=\limsup_{L\to\infty}\avg{|m_L|^2}
+ \le A\exp[-\alpha\ln(G/g)/\delta].
+ \label{eq:limsup}
+\end{equation}
+The limsup is taken at fixed \(g,\delta\). Then at fixed \(K,g\), choosing any fixed \(G>g\) gives \(\mathcal M^2(K,g,\delta)/\delta^s\to0\) as \(\delta\downarrow0\) for every real \(s\). At \(\sigma=15/8\) and \(G/g=4\) the radius is \(M=4^8=65\,536\). This choice of trial fields gives no criterion for positive magnetization at fixed \(\delta\).
 
 \section{Extension to vector spins}
-The inhomogeneous endpoint bound also implies a periodic zero-field result for unit \(O(N)\) spins with ferromagnetic bilinear interaction \(J_{ij}S_i\cdot S_j\), \(N\ge2\). Choose a two-dimensional coordinate plane and write \(S_i=(\rho_i\cos\theta_i,\rho_i\sin\theta_i,u_i)\). Conditional on the perpendicular coordinates \(u_i\), the angular model has couplings \(J_{ij}\rho_i\rho_j\) under product uniform angular measure. These couplings obey the same endpoint envelope. This is the planar embedding used for vector spins~\cite{Mendes}. For projection \(P\) onto the plane, rotational invariance and Cauchy--Schwarz give
+For unit \(O(N)\) spins, \(N\ge2\), use a uniform measure on each sphere and weight \(\exp(\sum_{\{i,j\}} J_{ij} S_i\cdot S_j)\), where \(0\le J_{ij}\le\Gamma r_{ij}^{-4}\). For a fixed coordinate plane with projection \(P\), write \(S_i=(\rho_i\cos\theta_i,\rho_i\sin\theta_i,u_i)\), where \(\rho_i=(1-|u_i|^2)^{1/2}\). Conditional on all perpendicular components \(u_i\), the terms \(J_{ij}u_i\cdot u_j\) are constant. The conditional angular distribution is precisely the XY Gibbs measure with couplings \(J_{ij}^{u}=J_{ij}\rho_i\rho_j\)~\cite{Mendes}. At zero planar radius the angle can be chosen uniformly. Since \(J^u\) obeys the same envelope, Theorem~1 applies with constants independent of the conditioning.
+
+Rotational invariance gives \(\avg{PS_i\cdot PS_j}=(2/N)\avg{S_i\cdot S_j}\) and \(\avg{\rho_i^2}=2/N\). Hence
 \begin{equation}
- \avg{PS_i\cdot PS_j}=\frac{2}{N}\avg{S_i\cdot S_j},\qquad
- \avg{\rho_i\rho_j}\le
- \sqrt{\avg{\rho_i^2}\avg{\rho_j^2}}=\frac{2}{N}.
+ \frac{2}{N}|\avg{S_i\cdot S_j}|
+ = \left|\avg{\rho_i\rho_j C_{J^u}(i,j)}\right|
+ \le A r_{ij}^{-\alpha}\avg{\rho_i\rho_j}
+ \le \frac{2}{N} A r_{ij}^{-\alpha},
+ \label{eq:projection}
 \end{equation}
-Apply the conditional XY bound and average with weight \(\rho_i\rho_j\). The two factors \(2/N\) cancel, giving the same algebraic estimate on \(|\avg{S_i\cdot S_j}|\), uniformly in \(N\). Summing over pairs yields the corresponding squared-magnetization bound.
+where the last step uses Cauchy--Schwarz. The factors \(2/N\) cancel. Summing as in Eq.~\eqref{eq:magsum} yields \(\avg{|L^{-2}\sum_i S_i|^2}\le B L^{-\alpha}\) with the same constants for all \(N\).
 
-\section{Monte Carlo estimates and formal verification}
-For Fig.~2, the minimum-image compact model was sampled at \(L=64,128\), \(K=1.0,1.2,1.5,2.0\), and \(g=0.01\). Each size and coupling used 12 independent Wolff single-cluster chains~\cite{Wolff}, six from aligned spins and six from independently uniform angles. Poisson thinning samples the long bonds of the full minimum-image kernel~\cite{FukuiTodo}. The first 16\,000 (\(L=64\)) or 24\,000 (\(L=128\)) cluster updates of each chain were discarded. Measurements used 1536 configurations per chain at intervals of four cluster updates. For each configuration a periodic Fourier autocorrelation averages over all origins. The axial correlator averages the two lattice directions. The shell curvature averages the two diagonal components of the directional curvature tensor. In Fig.~1(a) a single patch was selected to display positive and negative curvatures around the same source.
+In particular, the periodic classical Heisenberg model of Ref.~\cite{XiaoHeisenberg} at \(\sigma=2\) has \(N=3\) and a positive \(h^{-4}\) kernel normalized to total weight four per site. Its normalization is bounded by the four nearest-neighbor terms. The two upper bounds therefore exclude asymptotic inverse-logarithmic laws for both observables at every fixed positive temperature. The projection argument gives no analogue of the low-temperature XY lower bound and leaves the existence of a transition open.
 
-For each observable and radius we first formed one mean \(X_i\) per chain. For the \(L=128\) data this averages the two equally long stored blocks within that chain. With \(s_X\) the standard deviation of the 12 means, the pointwise interval is \(\bar X\pm t_{0.975,11}s_X/\sqrt{12}\). For \(s_L(r)\) the correlation interval \([c_-,c_+]\) maps to \([-\ln c_+,-\ln c_-]/\ln r\). Measurements at different distances share configurations. The harmonic reference uses Eq.~\eqref{eq:gauss} evaluated by discrete Fourier transform with the same kernel and lattice size. At \(K=1.2\), \(L=128\), \(r=31\) the compact axial correlation is \(0.39951\) (95\% interval \(0.39823\)--\(0.40079\)), and its Gaussian counterpart is \(0.52601\).
+\section{Monte Carlo estimates}
+For Fig.~2 of the Letter we sampled the minimum-image compact model at \(L=64,128\), \(K=1.0,1.2,1.5,2.0\), and \(g=0.01\). Each size and coupling used 12 independent Wolff single-cluster chains~\cite{Wolff}, six from aligned spins and six from independently uniform angles. For the long bonds we used Poisson thinning~\cite{LuijtenBlote,FukuiTodo}. With \(p_i\) the projection of spin \(i\) onto the reflection normal, the bond activation probability is \(1-\exp[-2J_{ij}(p_i p_j)_+]\). Proposals of intensity \(2J_{ij}\) thinned with probability \((p_i p_j)_+\) give this probability and sample the full minimum-image tail. The first 16\,000 (\(L=64\)) or 24\,000 (\(L=128\)) cluster updates of each chain were discarded. Measurements used 1536 configurations per chain at intervals of four cluster updates. For each configuration a periodic Fourier autocorrelation averages over all origins. The axial correlator averages the two lattice directions. The shell curvature averages the two diagonal components of the directional curvature tensor. In Fig.~1(a) a single patch was selected to display positive and negative curvatures around the same source.
 
-All simulation scripts, per-replica data, figure sources, and Lean~4 proofs are archived at \url{https://github.com/komneon/xy-marginal-bounds}. The simulation and observable routines are in \path{xy_compact_pilot.py} and \path{prl_xy/marginal_observables.py}. The per-replica inputs for the two sizes are \path{prl_xy/figv2/data/L64_replicas.csv} and \path{prl_xy/figures/marginal_replicas.csv}. The figure source is \path{prl_xy/figv2/make_figv2.py}.
+For each observable and radius we first formed one mean \(X_i\) per chain. For the \(L=128\) data this averages the two equally long stored blocks within that chain. With \(s_X\) the standard deviation of the 12 means, the pointwise interval is \(\bar X\pm t_{0.975,11}s_X/\sqrt{12}\). The interval is a measure of between-chain sampling uncertainty at that radius. It does not quantify residual equilibration bias. Measurements at different distances share configurations. For the axial correlation interval \([c_-,c_+]\), the ratio interval is \([c_-,c_+]/C_{{\rm harm},L}(r)\). We evaluate Eq.~\eqref{eq:gauss} by discrete Fourier transform at the same \(L,K,g\) as the compact simulation.
 
+\begin{table}[t]
+ \caption{Values at the largest measured radius \(r=m\) for each periodic square at \(g=0.01\). The two harmonic columns give the matched reference and the nearest-neighbor control, respectively. The ratio uses the matched reference. The two sizes probe different distances.}
+ \label{tab:outer}
+ \begin{ruledtabular}
+ \begin{tabular}{cccrrrrr}
+ \(L\)&\(K\)&\(r\)&\(C_L(r)\)&\(C_{{\rm harm},L}(r)\)&\(C_{{\rm harm},L}(r)\vert_{g=0}\)&\(C_L(r)/C_{{\rm harm},L}(r)\)&\(D_L(m)\)\\
+ \hline
+ 64 & 1.0 & 15 & 0.25037 & 0.51723 & 0.50958 & 0.48406 & 0.32712 \\
+ 64 & 1.2 & 15 & 0.45567 & 0.57614 & 0.57018 & 0.79090 & 0.65762 \\
+ 64 & 1.5 & 15 & 0.57268 & 0.64227 & 0.63798 & 0.89165 & 0.84168 \\
+ 64 & 2.0 & 15 & 0.67750 & 0.71655 & 0.71385 & 0.94550 & 1.00851 \\
+ 128 & 1.0 & 31 & 0.14660 & 0.46418 & 0.45440 & 0.31583 & 0.17603 \\
+ 128 & 1.2 & 31 & 0.39951 & 0.52601 & 0.51824 & 0.75951 & 0.58600 \\
+ 128 & 1.5 & 31 & 0.52177 & 0.59674 & 0.59105 & 0.87437 & 0.77845 \\
+ 128 & 2.0 & 31 & 0.63505 & 0.67776 & 0.67409 & 0.93698 & 0.95785 \\
+ \end{tabular}
+ \end{ruledtabular}
+\end{table}
+
+Table~\ref{tab:outer} lists the outermost measurements. At \(L=128\), \(K=1.2\), and \(m=31\), \(D_L(m)=0.58600\) with pointwise 95\% interval \([0.58341,0.58859]\), compared with \(D_{\rm harm}(m)=1.55262\). At \(K=2\) and \(r=31\) on the same square, \(C_L(r)=0.63505\) with interval \([0.63399,0.63611]\). The harmonic value \(0.67776\) gives a ratio \(0.93698\) with interval \([0.93541,0.93855]\). As a control we recompute the harmonic value with \(K,L,r\) unchanged and \(g=0\), obtaining \(0.67409\). For this nearest-neighbor reference \(\lambda_\infty(k)\asymp |k|^2\), so the radial integral grows as \(\ln r\). At the measured separation the two harmonic correlations are nevertheless separated by only \(0.54\%\) of the value at \(g=0.01\).
+
+\emph{Sensitivity to the initial configuration.}---For the \(L=64\) data we compared the six aligned and six random starts at all four \(K\) values, 15 radii, and two observables. We divided each difference of means by the square root of the sum of their squared standard errors. The largest absolute value among these 120 correlated comparisons was \(3.58\), for \(D_{64}(7)\) at \(K=2\). We repeated these 12 chains with the same seeds and initial states, moving the measurement window to follow 32\,000 cluster updates while retaining the original sampling interval and sample count. The aligned-minus-random difference changed from \(0.002432\) to \(0.000157\). The overall mean changed from \(1.0316245\) to \(1.0318623\), a paired shift of \(0.000238\) with standard error \(0.000586\) across seeds. This targeted check probes one possible source of bias. Figure~2 of the Letter and Table~\ref{tab:outer} use only the original windows.
+
+The data and scripts are available at the revision in Ref.~\cite{DataCode}. The sampler is in \path{xy_compact_pilot.py}. In \path{prl_xy/}, \path{marginal_observables.py} generates the larger-square data, and \path{figv2/gen_extra_data.py} generates the smaller-square data and the snapshots. The script \path{figv2/make_figv2.py} reads \path{figv2/data/L64_replicas.csv} and \path{figures/marginal_replicas.csv} and writes all figures and \path{figv2/data/torus_summary.csv}. The file includes both harmonic references, the compact estimates, and pointwise intervals. The diagnostic in \path{figv2/check_warmup.py} also reads \path{figv2/data/L64_K2_warmup.csv}.
+
+\clearpage
+\section{Formal verification}
 \begin{sloppypar}
-The machine-checked endpoint argument uses Lean~4.12.0 and the mathlib revision pinned in \path{lean/}\allowbreak\texttt{lake-manifest.json}. From the \path{lean} directory, run \texttt{lake build XYMarginalTheorem}. The contour integral is proved in \texttt{XYContour.lean}. The modules \texttt{XYMarginalLattice.lean}, \texttt{XYMarginalOuter.lean}, \texttt{XYMarginalShells.lean}, and \texttt{XYMarginalEnergies.lean} supply the finite-volume estimates. The final module \texttt{XYMarginalTheorem.lean} proves the endpoint envelope theorem (\texttt{algebraicOfEnvelope}), the physical two-point and magnetization bounds (\texttt{physicalAlgebraicDecay}, \texttt{finiteSizeDecay}), the exclusion of both logarithmic laws (\texttt{excludesLogarithmicDecay}, \texttt{excludesLogarithmicMagnetization}), and the vanishing of long-range order (\texttt{magnetizationVanishes}, \texttt{noLongRangeOrder}). The \texttt{\#print axioms} checks at the end of \texttt{XYMarginalTheorem.lean} report only standard axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}). In the formal Hamiltonian the two oriented copies of an unordered bond carry half the reduced coupling. The detuned estimate (\(\sigma<2\)), vector-spin projection, and comparison calculations above are analytic derivations.
+The formal proofs use Lean~4.12.0~\cite{deMouraUllrich} and the mathlib revision pinned in \path{lean/lake-manifest.json} of Ref.~\cite{DataCode}. In the \path{lean/} directory run \texttt{lake build XYMarginalTheorem XYDetunedTheorem}. The formal model uses \(L=n+1\) and angles in turns, so each spin has phase \(2\pi\theta_i\) for \(\theta_i\in[0,1]\). Each oriented copy of an unordered bond carries half the reduced coupling.
+
+\emph{Endpoint.}---\texttt{XYContour} proves contour translation and \texttt{XYIteration} implements the nested estimates. The lattice, field, and energy estimates are in \texttt{XYMarginalLattice}, \texttt{XYMarginalOuter}, \texttt{XYMarginalShells}, and \texttt{XYMarginalEnergies}. The final module \texttt{XYMarginalTheorem} proves the envelope theorem (\texttt{algebraicOfEnvelope}), the physical two-point and magnetization bounds (\texttt{physicalAlgebraicDecay}, \texttt{finiteSizeDecay}), the logarithmic exclusions (\texttt{excludesLogarithmicDecay}, \texttt{excludesLogarithmicMagnetization}), and the vanishing of long-range order (\texttt{magnetizationVanishes}, \texttt{noLongRangeOrder}).
+
+\emph{Approach from below.}---\texttt{XYDetunedTail}, \texttt{XYCappedFields}, and \texttt{XYDetunedEnergies} control the full tail and field costs. \texttt{XYCappedMag} supplies the limiting arguments. In \texttt{XYDetunedTheorem}, \texttt{cappedOfSplit} combines the short- and long-bond estimates. The physical results \texttt{detunedPairs}, \texttt{detunedOrder}, and \texttt{detunedFlat} give Eq.~\eqref{eq:cap}, the limsup bound in Eq.~\eqref{eq:limsup}, and the limit after division by any power of \(\delta\), respectively.
+
+The \texttt{\#print axioms} checks in both final modules report only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The lower bounds, curvature and Gaussian comparisons, and vector-spin projection are analytic arguments outside the formal verification.
 \end{sloppypar}
 
 \bibliography{prl_refs}
