@@ -39,15 +39,15 @@ The vector-spin projection, comparison lower bounds, twist curvature and harmoni
 
 ## Reproduce the figures
 
-Use Python 3 with NumPy, SciPy, pandas and Matplotlib. The figure script reads the archived data directly. It writes PDF, SVG and PNG files to [prl_xy/figv2/](prl_xy/figv2/) and regenerates the table for all 184 combinations of size, coupling and radius.
+Use Python 3 with NumPy, SciPy, pandas and Matplotlib. The script below reads the archived measurements, recomputes the [Figure 2 table](prl_xy/figv2/data/torus_summary.csv) for all 184 combinations of size, coupling and radius, and calls [make_proposal.py](prl_xy/figv2/make_proposal.py) to render the figures in PDF, SVG and PNG formats.
 
 ```sh
 python prl_xy/figv2/make_figv2.py
 ```
 
-- Figure 1 uses a deliberately selected patch from the [spin snapshot](prl_xy/figv2/data/snapshot_L128_K1.00.npy) to illustrate both signs of the local bond curvature.
-- Figure 2 reads the [$L=64$ chain means](prl_xy/figv2/data/L64_replicas.csv) and [$L=128$ half-chain means](prl_xy/figures/marginal_replicas.csv). The two blocks of each longer chain are averaged first. Each pointwise 95% Student interval uses 12 independent chains. The denominator of `ratio` is the Gaussian correlation at the same size and couplings. The column `C_harmonic_nn` gives the Gaussian control with the tail removed.
-- Figure 3 plots normalized field profiles, partial sums of shell weights and the trial radius. No exponents are fitted to the Monte Carlo data.
+- [Figure 1](prl_xy/figv2/fig1_mechanism.pdf) uses a deliberately selected patch from the [spin snapshot](prl_xy/figv2/data/snapshot_L128_K1.00.npy) to illustrate both signs of the local bond curvature.
+- [Figure 2](prl_xy/figv2/fig2_torus_data.pdf) reads the [$L=64$ chain means](prl_xy/figv2/data/L64_replicas.csv) and [$L=128$ half-chain means](prl_xy/figures/marginal_replicas.csv). The two blocks of each longer chain are averaged first. Each pointwise 95% Student interval uses 12 independent chains. The denominator of `ratio` is the Gaussian correlation at the same size and couplings. The inset uses `D_ratio`, the measured shell curvature divided by the harmonic sum over that shell. The column `C_harmonic_nn` gives the Gaussian control with the tail removed.
+- [Figure 3](prl_xy/figv2/fig3_rotations_boundary.pdf) shows the [three imaginary shifts](prl_xy/figv2/data/figure3a_shifts.csv), [shell sums](prl_xy/figv2/data/figure3b_sums.csv), [correlation bound](prl_xy/figv2/data/figure3c_bound.csv) and [trial radius](prl_xy/figv2/data/figure3d_radius.csv). The radius limits the trial fields while retaining every interaction. No exponents are fitted to the Monte Carlo data.
 
 [xy_compact_pilot.py](xy_compact_pilot.py) implements the Wolff sampler with long-range Poisson thinning. The sampler check requires Numba. The warmup diagnostic reads the original and [later measurement windows](prl_xy/figv2/data/L64_K2_warmup.csv) at $L=64$, $K=2$. It compares aligned and random initial states and computes the change paired by seed. Figure 2 uses only the original window.
 
